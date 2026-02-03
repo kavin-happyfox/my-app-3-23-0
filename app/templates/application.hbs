@@ -1,5 +1,15 @@
-{{!-- The following component displays Ember's default welcome message. --}}
-<WelcomePage />
-{{!-- Feel free to remove this! --}}
+<p>
+    Tracked state value: {{this.someValue}}
+</p>
 
-{{outlet}}
+{{#if this.isChildMounted}}
+  <Hero @someValue={{this.someValue}} />
+{{/if}}
+
+<button {{on "click" this.toggleChild}}>
+  {{#if this.isChildMounted}}
+    Hide Child
+  {{else}}
+    Show Child
+  {{/if}}
+</button>
